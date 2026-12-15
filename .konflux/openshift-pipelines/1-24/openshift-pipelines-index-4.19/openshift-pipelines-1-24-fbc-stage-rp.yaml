@@ -32,3 +32,28 @@ spec:
         The 1.24.5 GA release of Red Hat OpenShift Pipelines Operator..
         For more details see [product documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines).
       synopsis: "Red Hat OpenShift Pipelines Release 1.24.5"
+      cves:
+        # CVE-2026-78661 - golang.org/x/net/html: Denial of Service via crafted HTML input
+        - key: CVE-2026-78661
+          component: operator-1-24-index-4-19
+        # CVE-2026-46600 - golang.org/x/net/dns/dnsmessage: Denial of Service via invalid DNS record parsing
+        - key: CVE-2026-46600
+          component: operator-1-24-index-4-19
+        # CVE-2026-116587 - go-jose: Denial of Service via crafted RSA parameters in JWKs
+        - key: CVE-2026-116587
+          component: operator-1-24-index-4-19
+        # CVE-2026-78669 - net/http: Denial of Service via excessive HTTP/2 SETTINGS frames
+        - key: CVE-2026-78669
+          component: operator-1-24-index-4-19
+        # CVE-2026-84445 - gRPC-Go: Denial of Service via malformed RPC requests
+        - key: CVE-2026-84445
+          component: operator-1-24-index-4-19
+        # CVE-2026-133354 - tektoncd/operator: privilege escalation via OLMv0 RBAC role aggregation (SRVKP-16038)
+        - key: CVE-2026-133354
+          component: operator-1-24-index-4-19
+        # CVE-2026-151698 - tektoncd/operator: potential privilege escalation due to OLMv0 RBAC role aggregation
+        - key: CVE-2026-151698
+          component: operator-1-24-index-4-19
+        # CVE-2026-116591 - klauspost/compress: Denial of Service via crafted zstd compressed input
+        - key: CVE-2026-116591
+          component: operator-1-24-index-4-19
