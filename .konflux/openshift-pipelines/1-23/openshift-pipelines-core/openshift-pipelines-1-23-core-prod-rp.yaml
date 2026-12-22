@@ -32,6 +32,62 @@ spec:
         The 1.23.6 GA release of Red Hat OpenShift Pipelines Operator..
         For more details see [product documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines).
       synopsis: "Red Hat OpenShift Pipelines Release 1.23.6"
+      cves:
+        # CVE-2026-151698 - tektoncd/operator: potential privilege escalation due to OLMv0 RBAC role aggregation (SRVKP-16037)
+        - key: CVE-2026-151698
+          component: operator-1-23-operator
+        # CVE-2026-133245 - parse5: Denial of Service via malformed Unicode surrogate input (SRVKP-15880)
+        - key: CVE-2026-133245
+          component: console-plugin-1-23-console-plugin
+        # CVE-2026-116585 - go-jose: various flaws (SRVKP-15612, SRVKP-15610, SRVKP-15606)
+        - key: CVE-2026-116585
+          component: tektoncd-results-1-23-watcher
+        - key: CVE-2026-116585
+          component: tektoncd-results-1-23-api
+        - key: CVE-2026-116585
+          component: opc-1-23-opc
+        # CVE-2026-116586 - go-jose: various flaws (SRVKP-15612, SRVKP-15610, SRVKP-15606)
+        - key: CVE-2026-116586
+          component: tektoncd-results-1-23-watcher
+        - key: CVE-2026-116586
+          component: tektoncd-results-1-23-api
+        - key: CVE-2026-116586
+          component: opc-1-23-opc
+        # CVE-2026-116587 - go-jose: various flaws (SRVKP-15612, SRVKP-15610, SRVKP-15606)
+        - key: CVE-2026-116587
+          component: tektoncd-results-1-23-watcher
+        - key: CVE-2026-116587
+          component: tektoncd-results-1-23-api
+        - key: CVE-2026-116587
+          component: opc-1-23-opc
+        # CVE-2026-78669 - net/http: Denial of Service via excessive HTTP/2 SETTINGS frames
+        - key: CVE-2026-78669
+          component: syncer-service-1-23-syncer-service
+        - key: CVE-2026-78669
+          component: tektoncd-pipeline-1-23-webhook
+        - key: CVE-2026-78669
+          component: tektoncd-triggers-1-23-controller
+        - key: CVE-2026-78669
+          component: tektoncd-pipeline-1-23-resolvers
+        - key: CVE-2026-78669
+          component: tektoncd-pruner-1-23-webhook
+        - key: CVE-2026-78669
+          component: pipelines-as-code-1-23-controller
+        - key: CVE-2026-78669
+          component: pipelines-as-code-1-23-watcher
+        - key: CVE-2026-78669
+          component: tektoncd-pruner-1-23-controller
+        - key: CVE-2026-78669
+          component: pipelines-as-code-1-23-webhook
+        - key: CVE-2026-78669
+          component: pipelines-as-code-1-23-cli
+        - key: CVE-2026-78669
+          component: tektoncd-pipeline-1-23-events
+        - key: CVE-2026-78669
+          component: tekton-caches-1-23-cache
+        # CVE-2026-84445 - gRPC-Go: Denial of Service via malformed RPC requests (SRVKP-14474)
+        - key: CVE-2026-84445
+          component: syncer-service-1-23-syncer-service
   collectors:
     serviceAccountName: tekton-ecosystem-collectors-sa
     secrets:
@@ -42,11 +98,11 @@ spec:
           - name: url
             value: https://redhat.atlassian.net
           - name: query
-            value: 'project = SRVKP AND labels != "ROSA-GovCloud" AND fixVersion = "Pipelines 1.23.6" AND component NOT IN (QA, Performance, p12n) AND (status = "Release Pending" OR (status = Closed AND resolution = Done)) AND (labels is EMPTY OR labels != "release-testing-bug") AND (issuetype = Epic OR ((issuetype IN (Story, Bug, Vulnerability))))'
+            value: 'project = SRVKP AND labels != "ROSA-GovCloud" AND fixVersion = "Pipelines 1.23.6" AND component NOT IN (QA, Performance, p12n) AND (status = "Release Pending" OR (status = Closed AND resolution = Done)) AND key NOT IN (SRVKP-14004, SRVKP-14002, SRVKP-14000, SRVKP-13998, SRVKP-13996, SRVKP-13995, SRVKP-13992) AND (labels is EMPTY OR labels != "release-testing-bug") AND (issuetype = Epic OR ((issuetype IN (Story, Bug, Vulnerability))))'
           - name: secretName
             value: jira-collectors-secret
         timeout: 120
         type: jira
-      - name: fixed-cve         
+      - name: fixed-cve
         params: []
         type: fixed-cve
