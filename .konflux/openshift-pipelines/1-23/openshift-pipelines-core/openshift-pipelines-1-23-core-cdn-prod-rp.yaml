@@ -31,4 +31,28 @@ spec:
         The 1.23.6 GA release of Red Hat OpenShift Pipelines Operator..
         For more details see [product documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines).
       synopsis: "Red Hat OpenShift Pipelines Release 1.23.6"
-
+      cves:
+        - key: CVE-2026-116585
+          component: serve-tkn-cli-1-23-serve-tkn-cli
+        - key: CVE-2026-116586
+          component: serve-tkn-cli-1-23-serve-tkn-cli
+        - key: CVE-2026-116587
+          component: serve-tkn-cli-1-23-serve-tkn-cli
+    collectors:
+      serviceAccountName: tekton-ecosystem-collectors-sa
+      secrets:
+        - jira-collectors-secret
+      items:
+        - name: jira-collector
+          params:
+            - name: url
+              value: https://redhat.atlassian.net
+            - name: query
+              value: 'project = SRVKP AND labels != "ROSA-GovCloud" AND fixVersion = "Pipelines 1.23.6" AND key NOT IN (SRVKP-14004, SRVKP-14002, SRVKP-14000, SRVKP-13998, SRVKP-13996, SRVKP-13995, SRVKP-13992) AND component NOT IN (QA, Performance, p12n) AND (status = "Release Pending" OR (status = Closed AND resolution = Done)) AND (labels is EMPTY OR labels != "release-testing-bug") AND (issuetype = Epic OR ((issuetype IN (Story, Bug, Vulnerability))))'
+            - name: secretName
+              value: jira-collectors-secret
+          timeout: 120
+          type: jira
+        - name: fixed-cve
+          params: []
+          type: fixed-cve
